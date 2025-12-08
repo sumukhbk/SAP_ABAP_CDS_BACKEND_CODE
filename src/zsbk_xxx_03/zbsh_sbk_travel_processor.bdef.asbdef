@@ -1,0 +1,38 @@
+projection implementation in class zbp_bsh_sbk_travel_processor unique;
+strict ( 2 );
+use draft;
+
+define behavior for ZBSH_SBK_TRAVEL_PROCESSOR alias Travel
+{
+  use create (augment);
+  use update ;
+  use delete;
+  use action copyTravel;
+
+  use action Activate;
+  use action Edit;
+  use action Resume;
+  use action Discard;
+  use action Prepare;
+
+  use association _booking { create; with draft; }
+}
+
+define behavior for ZBSH_SBK_BOOK_PROCESSOR alias Booking
+{
+  use update;
+  use delete;
+
+  use association _travel;
+  use association _booksuppl { create; with draft; }
+}
+
+define behavior for ZBSH_SBK_BOOKSUPPL_PROCESSOR alias BookSuppl
+{
+  use update;
+  use delete;
+
+
+  use association _travel;
+  use association _booking;
+}

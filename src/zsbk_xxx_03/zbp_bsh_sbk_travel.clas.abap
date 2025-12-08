@@ -1,0 +1,5 @@
+CLASS zbp_bsh_sbk_travel DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zbsh_sbk_travel.
+ENDCLASS.
+
+CLASS zbp_bsh_sbk_travel IMPLEMENTATION.
+ENDCLASS.

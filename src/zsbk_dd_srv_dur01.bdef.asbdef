@@ -1,0 +1,36 @@
+managed ;
+strict ( 2 );
+
+define behavior for ZSBK_DD_SRV_DUR01 //alias <alias_name>
+implementation in class zbp_sbk_dd_srv_dur01 unique
+persistent table zsbk_crm_srv
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  association _secondsrvdur { create; }
+  mapping for zsbk_crm_srv {
+   ProductId = product_id;
+   InterventionType = intervention_type;
+   DurationUnit = duration_unit;
+}
+}
+
+define behavior for ZSBK_DD_SRV_DUR02 //alias <alias_name>
+implementation in class zbp_sbk_dd_srv_dur02 unique
+persistent table zsbk_crm_srv
+lock dependent by _firstsrvdur
+authorization dependent by _firstsrvdur
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Country, ProductId, InterventionType;
+  association _firstsrvdur;
+  mapping for zsbk_crm_srv {
+  DurationUnit = duration_unit;
+  }
+}

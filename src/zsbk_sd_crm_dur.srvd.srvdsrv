@@ -1,0 +1,5 @@
+@EndUserText.label: 'service definition on ZSBK_DD_SRV_DUR01'
+define service ZSBK_SD_CRM_DUR {
+  expose ZSBK_DD_SRV_DUR01;
+  expose ZSBK_DD_SRV_DUR02;
+}

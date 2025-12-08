@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "implem reference for scalar function",
+    "originalLanguage": "en",
+    "abapLanguageVersion": ""
+  },
+  "scalarFunctionName": "ZBSH_SBK_SF",
+  "engine": "sqlEngine",
+  "amdpName": "ZCL_BSH_SBK_AMDP_SCALAR=>EXECUTE"
+}

@@ -1,0 +1,31 @@
+CLASS zcl_bsh_sbk_amdp_scalar DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_amdp_marker_hdb .
+    INTERFACES if_oo_adt_classrun .
+
+    CLASS-METHODS   EXECUTE FOR SCALAR FUNCTION ZBSH_SBK_SF.
+
+
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_bsh_sbk_amdp_scalar IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  ENDMETHOD.
+  METHOD execute BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT OPTIONS READ-ONLY.
+
+    result = portion / total * 100;
+
+  ENDMETHOD.
+
+ENDCLASS.

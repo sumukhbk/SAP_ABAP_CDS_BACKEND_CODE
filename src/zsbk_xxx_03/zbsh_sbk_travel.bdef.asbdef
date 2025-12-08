@@ -1,0 +1,146 @@
+managed //this we tell RAP framework that we depend on you so you can CRUD code auto
+implementation in class zbp_bsh_sbk_travel unique; // if we want to add extra code like auth, validation, prechecks, determinations, actions, augment
+strict ( 2 ); //teel the RAP engine to compile code in strict mode
+//In the past when RAP was introduced in 2018, people used to code
+// without reading documentation and then it activate the code and then when they
+// go back to run the app in the app they were finding difficulties and issues and
+// they open ticket to SAP that your RAF framework is not working.
+//Then SAP realized that people are not properly coding the behavior definition and
+//This is why the runtime errors are coming. So SAP said OK now I will not allow to let people do mistakes while writing code.
+//So they introduce the strict mode in a strict mode. Now SAP is forcing you to.
+//Follow syntax very strictly and it will not allow you to let your code activate with errors. So that is what this block of code is doing. So we have to keep it. It's a best practice
+with draft;
+
+define behavior for ZBSH_SBK_TRAVEL alias Travel
+implementation in class zbp_bsh_sbk_travel unique
+persistent table /dmo/travel_m   //table in which insert the data for me
+
+lock master //will tell TAP, how to manage locks, in bg it create ENQUE and DEQUEUE
+total etag LastChangedAt
+authorization master ( instance )  //who can insert CRUD like applicaiton security
+draft table zbsh_sbk_dtrav
+etag master LastChangedAt //Concurrency Handling
+early numbering  //support for early numbering to generate travel id automatically
+{
+
+  //you can say to RAP to trigger validation only when certain fields changes
+  //checking custom business object rules
+
+  create ( precheck );
+  update ( precheck );
+  delete;
+  field ( readonly ) travelid, CreatedAt, CreatedBy, LastChangedAt, LastChangedBy; //static feature control what feature to read only, mandatory
+  field ( mandatory ) BeginDate, EndDate, AgencyId, CustomerId;
+
+    validation validateHeaderData on save { create; field CustomerId, BeginDate, EndDate; }
+
+  internal action reCalcTotalPrice; //it's a piece of code which we can consume wherver we want in future
+  //define a dtermination which will get called whenever user touch in create/update mode
+  //the booking fee field
+  determination calculateTotalPrice on modify
+  {
+    create; field BookingFee, CurrencyCode; }
+
+  //Adding side-effect which inform RAP to reload the total price if the booking fee has been changed on the Frontend
+  //    side effects {
+  //        field BookingFee affects field TotalPrice; This will not work in V2
+  //        determine action validationCustomer executed on field CustomerId affects messages;
+  //      }
+
+  //adding the draft actions
+  draft determine action Prepare;
+  draft action Edit;
+  draft action Resume;
+  draft action Activate;
+  draft action Discard;
+
+  association _booking { create ( features : instance ); }
+  factory action copyTravel [1]; //instance bound factory data action - User pick an instance and makes a copy
+  mapping for /dmo/travel_m
+    {
+      TravelId      = travel_id;
+      AgencyId      = agency_id;
+      CustomerId    = customer_id;
+      BeginDate     = begin_date;
+      EndDate       = end_date;
+      TotalPrice    = total_price;
+      BookingFee    = booking_fee;
+      CurrencyCode  = currency_code;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      OverallStatus = overall_status;
+      Description   = description;
+    }
+
+}
+
+define behavior for ZBSH_SBK_BOOKING alias Booking
+implementation in class zbp_bsh_sbk_booking unique
+persistent table /dmo/booking_m
+lock dependent by _Travel
+authorization dependent by _travel
+draft table zbsh_sbk_drbook
+etag master LastChangedAt
+early numbering //support for to generate early numbering for booking ID automatically
+{
+  update;
+  delete; //( features : instance);
+  field ( readonly ) TravelId, BookingId;  //static feature control
+  field ( mandatory ) CarrierId, ConnectionId, FlightDate, CustomerId; //static feature control
+  association _travel;
+  association _booksuppl { create; }
+
+  //Adding side-effect which inform RAP to reload the total price if the booking fee has been changed on the Frontend
+  //    side effects {
+  //        field flightprice affects field _travel.TotalPrice; This will not work in V2
+  //        determine action validationCustomer executed on field CustomerId affects messages;
+  //      }
+
+
+  determination calculateTotalPrice on modify
+  {
+    create; field FlightPrice, CurrencyCode; }
+
+  mapping for /dmo/booking_m
+    {
+      BookingId     = booking_id;
+      TravelId      = travel_id;
+      BookingDate   = booking_date;
+      BookingStatus = booking_status;
+      CarrierId     = carrier_id;
+      ConnectionId  = connection_id;
+      FlightDate    = flight_date;
+      FlightPrice   = flight_price;
+      CurrencyCode  = currency_code;
+      CustomerId    = customer_id;
+    }
+
+}
+
+define behavior for ZBSH_SBK_BOOKSUPPL alias BookSuppl
+persistent table /dmo/booksuppl_m
+lock dependent by _travel
+authorization dependent by _travel
+draft table zbsh_sbk_dbksup
+etag master LastChangedAt
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) BookingId, TravelId; //static feature control
+  association _travel;
+  association _booking;
+
+  mapping for /dmo/booksuppl_m
+    {
+      TravelId            = travel_id;
+      BookingId           = booking_id;
+      BookingSupplementId = booking_supplement_id;
+      SupplementId        = supplement_id;
+      CurrencyCode        = currency_code;
+      Price               = price;
+      LastChangedAt       = last_changed_at;
+    }
+}

@@ -1,0 +1,142 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+    typeName: 'Travel Infromation',
+    typeNamePlural: 'Travel Infromation',
+    title : { value : 'TravelId' },
+    description: {
+        value: 'Description' }
+}
+@Search.searchable: true
+annotate entity ZBSH_SBK_TRAVEL_PROCESSOR with
+{
+
+  @UI.facet: [
+  {
+      id: 'TravelHeaderPrice',
+      purpose: #HEADER,
+      position: 10,
+      type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Pricedata'
+  },
+  {   id: 'TravelOverallstatus',
+      purpose: #HEADER,
+      position: 20,
+      type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Overallstatus'
+      },
+    {
+        purpose: #STANDARD,
+        id : 'Collection',
+        type : #COLLECTION,
+        position : 10,
+        label: 'General Information'
+    },
+    {
+        purpose : #STANDARD,
+        id: 'identification',
+        parentId: 'Collection',
+        type: #IDENTIFICATION_REFERENCE,
+        position : 10,
+        label : 'More Info'
+    },
+
+    {
+
+     purpose: #STANDARD,
+     id : 'dates',
+     parentId: 'Collection',
+     type: #FIELDGROUP_REFERENCE,
+     position : 20,
+     targetQualifier: 'dates',
+     label : '-'
+
+    },
+
+    {
+        purpose: #STANDARD,
+        id : 'Prices',
+        parentId : 'Collection',
+        type: #FIELDGROUP_REFERENCE,
+        position : 30,
+        targetQualifier: 'price',
+        label : '-'
+
+    },
+
+    {
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    position : 20,
+    label: 'Booking',
+    targetElement: '_booking'
+
+    }
+
+
+
+
+  ]
+
+  @UI.selectionField: [{ position : 10 }]
+  @UI.lineItem: [{  position: 10, type : #FOR_ACTION, dataAction: 'copyTravel', label:'Copy travel' }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.7
+  @UI.identification: [{ position : 10 }]
+  TravelId;
+
+  @UI.selectionField: [{ position : 20 }]
+  @UI.lineItem: [{  position: 20 }]
+  @Search.defaultSearchElement: true
+  @UI.identification: [{ position: 20 }]
+  AgencyId;
+  @UI.selectionField: [{ position : 30 }]
+  @UI.lineItem: [{  position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  CustomerId;
+  @UI.lineItem: [{  position: 40 }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'dates' }]
+  BeginDate;
+  @UI.fieldGroup: [{ position: 20, qualifier: 'dates' }]
+  EndDate;
+  @UI.lineItem: [{  position: 50 }]
+  @UI.fieldGroup: [{ position: 10, qualifier: 'price' }]
+  BookingFee;
+  @UI.selectionField: [{ position : 40 }]
+  @UI.lineItem: [{  position: 60 }]
+  @UI.dataPoint : { qualifier: 'Pricedata', title : 'Total Price' }
+  @UI.fieldGroup: [{ position: 20, qualifier: 'price' }]
+  TotalPrice;
+  @UI.lineItem: [{  position: 70 }]
+  @UI.fieldGroup: [{ position: 30, qualifier: 'price' }]
+  CurrencyCode;
+  @UI.lineItem: [{  position: 80 }]
+  @UI.identification: [{ position: 40 }]
+  @Search.defaultSearchElement: true
+  @Search.fuzzinessThreshold: 0.7
+  Description;
+  @UI.selectionField: [{ position : 50 }]
+  @UI.lineItem: [{  position: 90, criticality : 'Iconcolor' }]
+  @Search.defaultSearchElement: true
+  @UI.fieldGroup: [{ position : 31, qualifier: 'price' }]
+  @UI.dataPoint : { qualifier: 'Overallstatus'  , title : 'Overall status', criticality: 'Iconcolor' }
+  OverallStatus;
+  @UI.selectionField: [{ position : 60 }]
+  @UI.lineItem: [{  position: 100 }]
+  CreatedBy;
+  @UI.fieldGroup: [{ position : 40, qualifier: 'dates' }]
+  CreatedAt;
+  //  LastChangedBy;
+  @UI.fieldGroup: [{ position: 50, qualifier: 'dates' }]
+  LastChangedAt;
+  @UI.lineItem: [{  position: 100, importance: #HIGH }]
+  CO2Tax;
+  @UI.lineItem: [{  position: 110, importance: #HIGH }]
+  dayOfTheFlight;
+  /* Associations */
+  //  _agency;
+  //  _booking;
+  //  _currency;
+  //  _customer;
+  //  _status;
+
+}

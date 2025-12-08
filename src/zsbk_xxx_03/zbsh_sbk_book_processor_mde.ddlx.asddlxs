@@ -1,0 +1,61 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo : {
+    title: { value: 'BookingId' },
+    description : { value: 'BookingStatus' },
+    typeName: 'Booking',
+    typeNamePlural: 'Bookings'
+}
+annotate entity ZBSH_SBK_BOOK_PROCESSOR with
+{
+  @UI.facet: [{
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Booking Info'
+  },
+
+  {
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    position : 20,
+    label: 'Booking',
+    targetElement: '_booksuppl'
+
+    }
+  ]
+  //        TravelId;
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  BookingId;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  BookingDate;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  CustomerId;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  CarrierId;
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  ConnectionId;
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  FlightDate;
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  FlightPrice;
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  CurrencyCode;
+  //        BookingStatus;
+  //        LastChangedAt;
+  /* Associations */
+  //  _bookingstatus;
+  //  _booksuppl;
+  //  _carrier;
+  //  _connections;
+  //  _customer;
+  //  _travel;
+
+}

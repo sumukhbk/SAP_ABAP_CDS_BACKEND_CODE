@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition on ZBSH_06_SBK_ASSOCIATION'
+define service ZBSH_01_SBK_SD {
+  expose ZBSH_06_SBK_ASSOCIATION;
+}
